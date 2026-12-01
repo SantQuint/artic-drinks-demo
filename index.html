@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Sistema Artic Drinks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: una sola columna; la demo real del programa es el centro de la página, enmarcada como la ventana de Windows. */
+@font-face{font-family:"Jakarta";src:url(app/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(app/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(app/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(app/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Jakarta";src:url(app/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{
+  --bg:#f2f7fb; --surface:#ffffff; --ink:#0b1f33; --ink2:#3b4f63; --muted:#6a7d90; --line:#dde7f0;
+  --accent:#0284c7; --accent-ink:#ffffff; --ice:#e0f2fe; --ice2:#bae6fd; --ok:#059669; --ok-bg:#e7f6ef;
+  --shadow:0 30px 80px -30px rgba(11,31,51,.35), 0 0 0 1px rgba(11,31,51,.06);
+  --f-body:"Jakarta", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#08131d; --surface:#0f1f2d; --ink:#e7f1f9; --ink2:#b3c4d4; --muted:#8197ab; --line:#1d3244;
+  --accent:#38bdf8; --accent-ink:#04263a; --ice:#0e2a3d; --ice2:#174563; --ok:#34d399; --ok-bg:#0c2c22;
+  --shadow:0 30px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#08131d; --surface:#0f1f2d; --ink:#e7f1f9; --ink2:#b3c4d4; --muted:#8197ab; --line:#1d3244;
+  --accent:#38bdf8; --accent-ink:#04263a; --ice:#0e2a3d; --ice2:#174563; --ok:#34d399; --ok-bg:#0c2c22;
+  --shadow:0 30px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.06); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.mono{font-family:var(--f-mono);font-size:.85em}
+kbd{font-family:var(--f-mono);font-size:12px;font-weight:600;border:1px solid var(--line);border-bottom-width:2px;background:var(--surface);border-radius:6px;padding:1px 6px;color:var(--ink)}
+
+/* Encabezado */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.brand b{display:block;font-weight:800;letter-spacing:-.2px;line-height:1.2}
+.brand span{font-size:13px;color:var(--muted)}
+.state{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ok);background:var(--ok-bg);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent)}
+
+/* Portada */
+.hero{padding-block:48px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+.hero h1{font-size:clamp(34px, 5.2vw, 60px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:18px;color:var(--ink2);margin:0;max-width:52ch}
+.hero .side{display:flex}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .12s, background .12s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--accent);color:var(--accent-ink)}
+.btn-p:hover{filter:brightness(1.07)}
+.btn-g{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-g:hover{border-color:var(--accent)}
+.btn svg{width:18px;height:18px}
+
+/* La demo, enmarcada como la ventana del programa */
+.stage{padding-block:8px 64px}
+.win{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:12px;height:40px;padding:0 6px 0 14px;background:color-mix(in srgb, var(--surface) 88%, var(--accent));border-bottom:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.win-bar img{width:18px;height:18px;border-radius:50%}
+.win-bar .t{flex:1;font-weight:600}
+.win-bar .ctl{display:flex}
+.win-bar .ctl span{width:42px;height:30px;display:grid;place-items:center;color:var(--muted)}
+.win-bar .ctl svg{width:11px;height:11px}
+.win-scroll{overflow-x:auto}
+.win iframe{display:block;width:100%;min-width:1180px;height:780px;border:0;background:#f4f7fb}
+.stage-note{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;margin-top:14px;font-size:14px;color:var(--muted)}
+.stage-note b{color:var(--ink2)}
+.phone-note{display:none}
+
+/* Secciones */
+section.block{padding-block:64px;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h2{font-size:clamp(26px, 3.4vw, 38px);line-height:1.12;letter-spacing:-.025em;font-weight:800;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--ink2);max-width:62ch;margin:0}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+
+/* Tutorial: lecciones que se reproducen dentro de la demo */
+.lessons{display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:14px;list-style:none;margin:0;padding:0}
+.lesson{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:border-color .15s}
+.lesson.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--ice2)}
+.lesson .lh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lesson .tag{font-size:12px;font-weight:700;color:var(--accent);background:var(--ice);padding:3px 10px;border-radius:999px}
+.lesson .dur{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.lesson h3{margin:0;font-size:18px;letter-spacing:-.01em;line-height:1.25}
+.lesson p{margin:0;font-size:14.5px;color:var(--ink2)}
+.lesson ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2);flex:1}
+.lesson li{display:grid;grid-template-columns:16px 1fr;gap:8px}
+.lesson li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ice2);margin-top:9px;margin-left:4px}
+.lesson .btn{align-self:flex-start}
+/* "Guía de uso" con el mismo estilo del título principal */
+h2.big{font-size:clamp(34px, 5.2vw, 60px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0}
+h2.big em{font-style:normal;color:var(--accent)}
+#guia .head2{align-items:center}
+.btn-s{padding:9px 14px;font-size:14px;border-radius:10px}
+.btn-s svg{width:14px;height:14px}
+
+/* Barra del tutorial sobre la ventana de la demo */
+.player{display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--ice);border-bottom:1px solid var(--ice2);min-width:0}
+.player[hidden]{display:none}
+.player .pi{flex:1;min-width:0}
+.player .pl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.player .pt{font-weight:600;font-size:15px;line-height:1.35}
+.player .bar{height:4px;border-radius:4px;background:var(--ice2);margin-top:8px;overflow:hidden}
+.player .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.player .pc{display:flex;gap:8px;flex:none}
+.player .pc button{border:1px solid var(--ice2);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.player .pc button:hover{border-color:var(--accent)}
+
+
+/* Instalación */
+.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:center}
+.price{font-size:clamp(56px, 9vw, 104px);font-weight:800;letter-spacing:-.045em;line-height:1;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.price .cur{font-size:.5em;vertical-align:.62em;margin-right:4px;color:var(--accent)}
+.how{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:16px;counter-reset:h}
+.how li{display:grid;grid-template-columns:30px 1fr;gap:14px;counter-increment:h}
+.how li::before{content:counter(h);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--ink2)}
+.how li>div>b{display:block}
+.how span{color:var(--ink2);font-size:14.5px}
+.pkg{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.pkg-top{padding:22px;display:flex;gap:16px;align-items:center;background:linear-gradient(160deg, var(--ice), var(--surface) 70%)}
+.pkg-ico{width:58px;height:58px;border-radius:14px;background:var(--surface);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line);flex:none}
+.pkg-ico img{width:40px;height:40px;border-radius:50%}
+.pkg-top .n{font-family:var(--f-mono);font-size:13.5px;font-weight:600;word-break:break-all}
+.pkg-top .s{font-size:13px;color:var(--muted)}
+.ready{display:flex;align-items:center;gap:10px;padding:14px 22px;border-block:1px solid var(--line);font-weight:700;color:var(--ok);font-size:14.5px}
+.ready svg{width:20px;height:20px;flex:none}
+.specs{margin:0;padding:8px 22px 4px;display:grid;grid-template-columns:auto 1fr;font-size:14px}
+.specs dt{color:var(--muted);padding:8px 0;border-bottom:1px dashed var(--line)}
+.specs dd{margin:0;padding:8px 0;text-align:right;font-weight:600;border-bottom:1px dashed var(--line)}
+.specs dt:last-of-type,.specs dd:last-of-type{border-bottom:0}
+.dl{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.dl .btn{justify-content:center;width:100%;padding:14px}
+.dl .btn[disabled]{background:var(--bg);color:var(--muted);border:1px dashed var(--line);cursor:not-allowed}
+.dl small{text-align:center;color:var(--muted);font-size:13px}
+
+footer{border-top:1px solid var(--line);padding-block:28px 40px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width: 900px){
+  .hero{padding-top:16px}
+  .install{grid-template-columns:1fr}
+  .phone-note{display:block}
+}
+@media (max-width: 520px){ .top .state{display:none} .win iframe{height:640px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <h1>Sistema <em>Artic Drinks</em></h1>
+    <div class="side">
+      <div class="cta">
+        <a class="btn btn-p" href="#guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Guía de uso</a>
+        <a class="btn btn-g" href="#instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Precio</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stage" id="demo">
+    <div class="win">
+      <div class="win-bar"><img src="assets/logo.jpg" alt=""><span class="t">Artic Drinks — demo con datos de ejemplo</span>
+        <div class="ctl" aria-hidden="true">
+          <span><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.2"><path d="M1 6h10"/></svg></span>
+          <span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="9" height="9"/></svg></span>
+          <span><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.2"><path d="m1.5 1.5 9 9m0-9-9 9"/></svg></span>
+        </div>
+      </div>
+      <div class="player" id="player" hidden role="status" aria-live="polite">
+        <div class="pi"><div class="pl" id="pLesson"></div><div class="pt" id="pText"></div><div class="bar"><i id="pBar"></i></div></div>
+        <div class="pc"><button type="button" id="pPause">Pausar</button><button type="button" id="pStop">Salir</button></div>
+      </div>
+      <div class="win-scroll" id="winScroll"><iframe id="app" src="app/index.html" title="Demo del sistema Artic Drinks"></iframe></div>
+    </div>
+  </div>
+
+  <section class="block" id="guia">
+    <div class="wrap">
+      <div class="head2">
+        <h2 class="big">Guía de <em>uso</em></h2>
+        <button class="btn btn-p btn-s" type="button" data-lesson="todo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Ver la guía completa</button>
+      </div>
+      <ol class="lessons" id="lessons"></ol>
+    </div>
+  </section>
+
+  <section class="block" id="instalar">
+    <div class="wrap install">
+      <div>
+        <p class="eyebrow">Precio</p>
+        <div class="price"><span class="cur">$</span>290.000</div>
+      </div>
+      <aside class="pkg" aria-label="Instalador">
+        <div class="pkg-top"><div class="pkg-ico"><img src="assets/logo.jpg" alt=""></div><div><div class="n">ArticDrinks-Instalador-1.1.0.exe</div><div class="s">Instalador para Windows</div></div></div>
+        <div class="ready"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg>Listo para instalar</div>
+        <dl class="specs">
+          <dt>Versión</dt><dd>1.1.0</dd>
+          <dt>Tamaño</dt><dd>130 MB</dd>
+          <dt>Sistema</dt><dd>Windows 10 y 11 (64 bits)</dd>
+          <dt>Internet</dt><dd>No lo necesita</dd>
+        </dl>
+        <div class="dl" id="dl"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Sistema Artic Drinks</span><span>Versión 1.1.0</span></div></footer>
+
+<script>
+/* Descarga del instalador: siempre la última versión publicada en GitHub (Releases).
+   Para habilitarla cuando un cliente compra: DESCARGA_ACTIVA = true y volver a publicar. Después, false. */
+const LINK_DESCARGA = 'https://github.com/SantQuint/artic-drinks-demo/releases/latest';
+const DESCARGA_ACTIVA = false;
+const DESCARGA = DESCARGA_ACTIVA ? LINK_DESCARGA : '';
+
+const dl = document.getElementById('dl');
+dl.innerHTML = DESCARGA
+  ? `<a class="btn btn-p" href="${DESCARGA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar instalador</a><small>Descarga habilitada.</small>`
+  : `<button class="btn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Descarga bloqueada</button><small>Se habilita cuando se confirma la compra.</small>`;
+
+/* ===== Tutorial interactivo: cada lección maneja la demo real, paso a paso ===== */
+const frame = document.getElementById('app');
+const W = () => frame.contentWindow, D = () => frame.contentDocument;
+const norm = s => (s || '').replace(/\s+/g, ' ').trim();
+const q = s => D().querySelector(s);
+// primer elemento visible de `sel` cuyo texto contiene `t`
+const byText = (sel, t) => [...D().querySelectorAll(sel)].find(e => e.offsetParent && norm(e.innerText).toLowerCase().includes(t.toLowerCase()));
+// la fila de la tabla que contiene un texto
+const box = t => byText('#view tr', t);
+
+const enModal = t => byText('#modal button', t);
+const filaReceta = t => { const r = byText('#modal .agr', t); return r && r.querySelector('input'); };
+const selReceta = () => [...D().querySelectorAll('#modal select')].find(s => s.options[0] && s.options[0].text.startsWith('+ Agregar'));
+
+const btnExacto = t => [...D().querySelectorAll('#view button')].find(b => norm(b.innerText) === t);
+const LECCIONES = [
+  { id: 'ganancia', tag: 'Contabilidad', t: 'Saber cuánto gana el negocio', d: 'Con cuentas a mano no se sabe con certeza cuánto queda después de costos y gastos.',
+    ve: ['Ganancia real calculada automáticamente', 'Días y productos que más venden', 'Informe para el contador en Excel'],
+    pasos: [
+      { go: 'reportes', txt: 'Pantalla Reportes: el resultado del negocio, sin hacer cuentas.' },
+      { txt: 'Seleccione el periodo. En este ejemplo, últimos 30 días.', el: () => q('#view select'), pick: 'Últimos 30 días' },
+      { txt: 'Ventas, costo de lo vendido y gastos, calculados con cada operación.', el: () => q('#view .stats') },
+      { txt: 'Ganancia real: lo que queda después de todos los costos.', el: () => byText('#view .stat', 'Ganancia real') },
+      { txt: 'Ventas por día: identifique los días de mayor movimiento.', el: () => byText('#view .card', 'Ventas por día') },
+      { txt: 'Productos más vendidos y los que dejan más ganancia.', el: () => byText('#view .card', 'Productos más vendidos') },
+      { txt: 'Estado de resultados y flujo de caja, listos para el contador.', el: () => byText('#view .card', 'Estado de resultados') },
+      { txt: 'Toda la información se exporta a Excel.', el: () => byText('#view button', 'Exportar a Excel'), click: 1 },
+      { txt: 'Incluye estado de resultados, balance y libro de caja para el contador.', el: () => byText('#modal label', 'Resumen para el contador'), fn: () => W().closeModal() },
+    ] },
+  { id: 'venta', tag: 'Ventas', t: 'Registrar cada venta en segundos', d: 'Reemplaza el cuaderno: cada venta queda registrada, con su forma de pago.',
+    ve: ['Agregar productos al pedido', 'Incluir una adición', 'Cobrar y calcular el cambio'],
+    pasos: [
+      { go: 'vender', txt: 'Pantalla Vender: productos a la izquierda, pedido a la derecha.' },
+      { txt: 'Seleccione el producto para agregarlo al pedido.', el: () => byText('#grid .pc', 'Granizado de fresa'), click: 1 },
+      { txt: 'Para incluir una adición, seleccione “+ Adición”.', el: () => q('#order .adbtn'), click: 1 },
+      { txt: 'Seleccione la adición. Se cobra aparte y descuenta su inventario.', el: () => byText('#modal .pc', 'gomitas'), click: 1 },
+      { txt: 'Forma de pago: efectivo, transferencia, Nequi o fiado.', el: () => byText('#order .paygrid button', 'Efectivo'), click: 1 },
+      { txt: 'Valor recibido.', el: () => byText('#order .quick button', '20'), click: 1 },
+      { txt: 'El sistema calcula el cambio.', el: () => q('#chg .change') },
+      { txt: 'Seleccione Cobrar (F8). La venta se registra y el inventario se actualiza.', el: () => q('#payBtn'), click: 1 },
+    ] },
+  { id: 'fiado', tag: 'Fiados', t: 'Controlar los fiados', d: 'Ninguna deuda se pierde: cada cliente tiene su saldo y su historial.',
+    ve: ['Vender a crédito', 'Asignar el cliente', 'Consultar saldos y registrar abonos'],
+    pasos: [
+      { go: 'vender', txt: 'Venta a crédito: el cliente paga después.' },
+      { txt: 'Agregue el producto al pedido.', el: () => byText('#grid .pc', 'mango biche'), click: 1 },
+      { txt: 'Forma de pago: Fiado.', el: () => byText('#order .paygrid button', 'Fiado'), click: 1 },
+      { txt: 'Seleccione el cliente. Los clientes nuevos se crean con el botón +.', el: () => q('#order select'), pick: 'Juanda' },
+      { txt: 'Seleccione “Anotar fiado”. Se registra con fecha y hora.', el: () => q('#payBtn'), click: 1 },
+      { go: 'clientes', txt: 'En Fiados se consulta el saldo de cada cliente.', el: () => byText('#view button', 'Juanda'), click: 1 },
+      { txt: 'Historial completo: qué se llevó, cuándo y cuánto ha abonado.', el: () => byText('#view .card', 'Historial') },
+      { txt: 'Los pagos, totales o parciales, se registran con “Registrar abono”.', el: () => byText('#view button', 'Registrar abono') },
+    ] },
+  { id: 'inventario', tag: 'Inventario', t: 'Saber qué comprar y evitar faltantes', d: 'El inventario se descuenta solo y el sistema avisa antes de que algo se acabe.',
+    ve: ['Existencias actualizadas con cada venta', 'Aviso y lista de compras', 'Registro de mercancía recibida'],
+    pasos: [
+      { go: 'inventario', txt: 'Pantalla Inventario: existencias de cada insumo.' },
+      { txt: 'Cada venta descuenta su vaso, su tapa y su porción de mezcla.', el: () => box('Vasos 16 oz') },
+      { txt: 'El sistema avisa lo que hay que comprar.', el: () => q('#view .note') },
+      { txt: 'Seleccione “Ver lista de compras”.', el: () => byText('#view .note button, #view .note a', 'Ver lista de compras'), click: 1 },
+      { txt: 'Lista de compras con lo pendiente.', el: () => byText('#view .card', 'Anotado en la lista') },
+      { txt: 'Total estimado de la compra y forma de pago.', el: () => byText('#view .card', 'Total de la lista') },
+      { go: 'inventario', txt: 'Cuando llega la mercancía, se registra la entrada.', el: () => byText('#view button', '+ Entrada'), click: 1 },
+      { txt: 'Cantidad de paquetes recibidos.', el: () => q('#eq'), type: '2' },
+      { txt: 'Valor total pagado. Con este dato se actualiza el costo.', el: () => q('#et'), type: '25000' },
+      { txt: 'Guarde la entrada.', el: () => q('#mOk'), click: 1 },
+      { txt: 'Las existencias aumentan en 100 vasos.', el: () => box('Vasos 16 oz') },
+    ] },
+  { id: 'gasto', tag: 'Gastos', t: 'Registrar los gastos', d: 'Hielo, arriendo, servicios: todo se descuenta para calcular la ganancia real.',
+    ve: ['Registrar concepto y valor', 'Indicar el medio de pago', 'Reflejarlo en los reportes'],
+    pasos: [
+      { go: 'gastos', txt: 'Pantalla Gastos: compras menores, arriendo, servicios.' },
+      { txt: 'Seleccione “Gasto”.', el: () => btnExacto('Gasto'), click: 1 },
+      { txt: 'Concepto.', el: () => q('#gc'), type: 'Hielo' },
+      { txt: 'Valor.', el: () => q('#gv'), type: '15000' },
+      { txt: 'Medio de pago, para el cuadre de caja.', el: () => q('#gm') },
+      { txt: 'Guarde. El gasto se descuenta en los reportes.', el: () => q('#mOk'), click: 1 },
+      { txt: 'El gasto queda registrado con la fecha del día.', el: () => box('Hielo') },
+    ] },
+  { id: 'nuevo', tag: 'Configuración', t: 'Crear un sabor nuevo', d: 'Configuración en minutos: la mezcla, la receta y el precio.',
+    ve: ['Registrar la mezcla comprada por bolsa', 'Crear el granizado con su receta', 'Vender y verificar el descuento del inventario'],
+    pasos: [
+      { go: 'inventario', txt: 'Ejemplo: granizado de lulo. Primero se registra la mezcla en Inventario.' },
+      { txt: 'Seleccione “Agregar”.', el: () => btnExacto('Agregar'), click: 1 },
+      { txt: 'Nombre de la mezcla.', el: () => q('#agn'), type: 'Mezcla de lulo' },
+      { txt: 'Unidad de medida: bolsas.', el: () => enModal('Bolsas'), click: 1 },
+      { txt: 'Costo de cada bolsa.', el: () => q('#agc'), type: '45000' },
+      { txt: 'Cantidad de bolsas disponibles.', el: () => q('#agq'), type: '3' },
+      { txt: 'Verifique el resumen y guarde.', el: () => q('#mOk'), click: 1 },
+      { txt: 'La mezcla queda registrada en el inventario con 3 bolsas.', el: () => box('Mezcla de lulo') },
+      { go: 'productos', txt: 'Luego se crea el producto de venta en Productos.' },
+      { txt: 'Seleccione “Agregar”.', el: () => btnExacto('Agregar'), click: 1 },
+      { txt: 'Tipo de producto: preparado.', el: () => byText('#modal .opt', 'preparo o sirvo'), click: 1 },
+      { txt: 'Nombre del producto.', el: () => q('#agn'), type: 'Granizado de lulo' },
+      { txt: 'Precio de venta.', el: () => q('#agp'), type: '8000' },
+      { txt: 'Receta: agregue la mezcla de lulo.', el: selReceta, pick: 'Mezcla de lulo' },
+      { txt: 'Rendimiento: granizados por bolsa.', el: () => filaReceta('lulo'), type: '20' },
+      { txt: 'Agregue el vaso.', el: selReceta, pick: 'Vasos 16 oz' },
+      { txt: 'Agregue la tapa.', el: selReceta, pick: 'Tapas domo' },
+      { txt: 'El sistema calcula el costo por unidad y la ganancia.', el: () => q('#agpv') },
+      { txt: 'Guarde el producto.', el: () => q('#mOk'), click: 1 },
+      { go: 'vender', txt: 'El producto queda disponible en Vender.', el: () => byText('#grid .pc', 'Granizado de lulo') },
+      { txt: 'Agregue el producto al pedido.', el: () => byText('#grid .pc', 'Granizado de lulo'), click: 1 },
+      { txt: 'Pago exacto en efectivo.', el: () => byText('#order .quick button', 'Exacto'), click: 1 },
+      { txt: 'Registre la venta.', el: () => q('#payBtn'), click: 1 },
+      { go: 'inventario', txt: 'Resultado: se descontó 1/20 de bolsa de mezcla, un vaso y una tapa.', el: () => box('Mezcla de lulo') },
+    ] },
+];
+
+// Tarjetas de las lecciones
+document.getElementById('lessons').innerHTML = LECCIONES.map(l => `<li class="lesson" id="l-${l.id}">
+  <div class="lh"><span class="tag">${l.tag}</span><span class="dur">${l.pasos.length} pasos</span></div>
+  <h3>${l.t}</h3><p>${l.d}</p>
+  <ul>${l.ve.map(x => `<li>${x}</li>`).join('')}</ul>
+  <button class="btn btn-g" type="button" data-lesson="${l.id}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Ver en la demo</button></li>`).join('');
+
+// Resaltado dentro de la demo: un anillo que sigue al elemento y un escudo para que no se toque mientras corre
+function capa() {
+  const d = D();
+  if (!d.getElementById('tutCss')) {
+    const st = d.createElement('style'); st.id = 'tutCss';
+    st.textContent = `#tutShield{position:fixed;inset:0;z-index:9998;cursor:default}
+#tutRing{position:fixed;z-index:9999;pointer-events:none;border:3px solid #0284c7;border-radius:12px;box-shadow:0 0 0 6px rgba(2,132,199,.22),0 0 0 9999px rgba(11,31,51,.18);transition:all .35s cubic-bezier(.3,.7,.3,1);opacity:0}
+#tutRing.tap{animation:tutTap .35s}
+@keyframes tutTap{50%{transform:scale(.94);box-shadow:0 0 0 12px rgba(2,132,199,.35),0 0 0 9999px rgba(11,31,51,.18)}}
+@media (prefers-reduced-motion: reduce){#tutRing{transition:none}#tutRing.tap{animation:none}}`;
+    d.head.appendChild(st);
+  }
+  for (const id of ['tutShield', 'tutRing']) if (!d.getElementById(id)) { const e = d.createElement('div'); e.id = id; d.body.appendChild(e); }
+}
+function quitarCapa() { try { for (const id of ['tutShield', 'tutRing']) { const e = D().getElementById(id); if (e) e.remove(); } } catch (e) {} }
+let objetivo = null;
+function seguir() {
+  try {
+    const r = D().getElementById('tutRing');
+    if (r) {
+      if (objetivo && objetivo.isConnected) {
+        const b = objetivo.getBoundingClientRect();
+        Object.assign(r.style, { left: b.left - 6 + 'px', top: b.top - 6 + 'px', width: b.width + 12 + 'px', height: b.height + 12 + 'px', opacity: 1 });
+      } else r.style.opacity = 0;
+    }
+  } catch (e) {}
+  if (corriendo) requestAnimationFrame(seguir);
+}
+// Muestra el elemento: dentro de su zona con scroll y, en pantallas chicas, en la ventana de la demo
+function mostrar(el) {
+  let p = el.parentElement;
+  while (p && p !== D().body) {
+    const cs = W().getComputedStyle(p);
+    if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight) {
+      const b = el.getBoundingClientRect(), pb = p.getBoundingClientRect();
+      if (b.top < pb.top + 20 || b.bottom > pb.bottom - 20) p.scrollTop += b.top - pb.top - p.clientHeight / 3;
+      break;
+    }
+    p = p.parentElement;
+  }
+  const ws = document.getElementById('winScroll'), b = el.getBoundingClientRect();
+  if (b.left < ws.scrollLeft || b.right > ws.scrollLeft + ws.clientWidth) ws.scrollLeft = Math.max(0, b.left + b.width / 2 - ws.clientWidth / 2);
+}
+
+// Reproductor
+let corriendo = false, pausado = false, turno = 0;
+const player = document.getElementById('player'), pPause = document.getElementById('pPause');
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function espera(ms, t) {
+  const fin = Date.now() + ms * (window.__vel || 1);
+  while (Date.now() < fin || pausado) { if (t !== turno) throw 0; await new Promise(r => setTimeout(r, 80)); }
+  if (t !== turno) throw 0;
+}
+async function buscar(fn, t) {
+  for (let i = 0; i < 40; i++) { let e = null; try { e = fn(); } catch (_) {} if (e) return e; await espera(100, t); }
+  return null;
+}
+function texto(l, i, n, txt) {
+  document.getElementById('pLesson').textContent = `${l.tag} · paso ${i + 1} de ${n}`;
+  document.getElementById('pText').textContent = txt;
+  document.getElementById('pBar').style.width = ((i + 1) / n * 100) + '%';
+}
+async function escribir(el, s, t) {
+  el.focus(); el.value = '';
+  for (const ch of s) { el.value += ch; el.dispatchEvent(new Event('input', { bubbles: true })); await espera(reduce() ? 0 : 90, t); }
+}
+async function leccion(l, t) {
+  document.querySelectorAll('.lesson').forEach(x => x.classList.toggle('on', x.id === 'l-' + l.id));
+  const w = W();
+  try { w.closeModal(); } catch (e) {}
+  for (let i = 0; i < l.pasos.length; i++) {
+    const p = l.pasos[i];
+    texto(l, i, l.pasos.length, p.txt);
+    if (p.go) {
+      objetivo = null; w.go(p.go); await espera(500, t);
+      // empezar con el pedido vacío
+      if (p.go === 'vender') { const v = byText('#order .link', 'Vaciar'); if (v) { v.click(); await espera(200, t); } }
+    }
+    if (!p.el) { await espera(2600, t); continue; }
+    const el = await buscar(p.el, t);
+    if (!el) { console.warn('Tutorial: no se encontró el paso', l.id, i + 1); await espera(1500, t); continue; }   // si algo no aparece, la lección sigue
+    mostrar(el); objetivo = el;
+    await espera(2200, t);
+    if (p.type) await escribir(el, p.type, t);
+    if (p.pick) { const o = [...el.options].find(o => o.text.startsWith(p.pick)); if (o) { el.value = o.value; el.dispatchEvent(new Event('change', { bubbles: true })); } }
+    if (p.click) {
+      const r = D().getElementById('tutRing'); if (r) { r.classList.remove('tap'); void r.offsetWidth; r.classList.add('tap'); }
+      await espera(300, t); el.click();
+    }
+    if (p.fn) { await espera(1800, t); p.fn(); }
+    await espera(p.type || p.pick ? 700 : 900, t);
+  }
+}
+async function reproducir(ids) {
+  const t = ++turno;
+  corriendo = true; pausado = false; pPause.textContent = 'Pausar';
+  player.hidden = false; capa(); requestAnimationFrame(seguir);
+  document.getElementById('demo').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
+  await espera(reduce() ? 0 : 600, t).catch(() => {});
+  try {
+    for (const id of ids) await leccion(LECCIONES.find(l => l.id === id), t);
+    objetivo = null; quitarCapa();
+    document.getElementById('pLesson').textContent = 'Listo';
+    document.getElementById('pText').textContent = 'Fin de la guía. La demo queda disponible para practicar; los cambios no se guardan.';
+    pPause.hidden = true;
+    corriendo = false;
+  } catch (e) { /* lección cancelada */ }
+}
+function salir() {
+  turno++; corriendo = false; pausado = false; objetivo = null; quitarCapa();
+  player.hidden = true; pPause.hidden = false;
+  document.querySelectorAll('.lesson').forEach(x => x.classList.remove('on'));
+}
+pPause.addEventListener('click', () => { pausado = !pausado; pPause.textContent = pausado ? 'Seguir' : 'Pausar'; });
+document.getElementById('pStop').addEventListener('click', salir);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lesson]'); if (!b) return;
+  const id = b.dataset.lesson;
+  pPause.hidden = false;
+  reproducir(id === 'todo' ? LECCIONES.map(l => l.id) : [id]);
+});
+</script>

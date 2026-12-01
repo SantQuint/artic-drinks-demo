@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Artic Drinks</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img id="logo" src="../assets/logo.jpg" alt=""><div><b id="bizName">Artic Drinks</b><span>Sistema de ventas</span></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main class="main" id="main"><div id="view" class="view"></div></main>
+</div>
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"><i id="toastI">✓</i><span id="toastTxt"></span><span id="toastAct"></span></div>
+<div class="tip" id="tip"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="api.js"></script>
+<script src="excel.js"></script>
+<script src="demo-shim.js"></script>
+<style>
+.demo-tag{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f0f9ff;border:1px solid #bae6fd}
+.demo-tag i{width:8px;height:8px;border-radius:50%;background:#0284c7;flex:none}
+.demo-tag b{display:block;font-size:13px}.demo-tag span{font-size:12px;color:var(--muted)}
+.toast.demo{background:#0c4a6e}
+</style>
+<script src="js/emojis.js"></script>
+<script src="js/core.js"></script>
+<script src="js/vender.js"></script>
+<script src="js/ventas.js"></script>
+<script src="js/productos.js"></script>
+<script src="js/inventario.js"></script>
+<script src="js/compras.js"></script>
+<script src="js/agregar.js"></script>
+<script src="js/clientes.js"></script>
+<script src="js/gastos.js"></script>
+<script src="js/reportes.js"></script>
+<script src="js/ajustes.js"></script>
+<script>boot()</script>
+</body>
+</html>

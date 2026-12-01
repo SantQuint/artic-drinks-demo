@@ -170,7 +170,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <div class="wrap stage" id="demo">
     <div class="win">
-      <div class="win-bar"><img src="assets/logo.jpg" alt=""><span class="t">Artic Drinks — demo con datos de ejemplo</span>
+      <div class="win-bar"><img src="assets/logo.jpg" alt=""><span class="t">Artic Drinks · versión de demostración con datos de ejemplo</span>
         <div class="ctl" aria-hidden="true">
           <span><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.2"><path d="M1 6h10"/></svg></span>
           <span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="9" height="9"/></svg></span>
@@ -189,7 +189,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head2">
         <h2 class="big">Guía de <em>uso</em></h2>
-        <button class="btn btn-p btn-s" type="button" data-lesson="todo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Ver la guía completa</button>
+        <button class="btn btn-p btn-s" type="button" data-lesson="todo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Reproducir todas</button>
       </div>
       <ol class="lessons" id="lessons"></ol>
     </div>
@@ -203,12 +203,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <aside class="pkg" aria-label="Instalador">
         <div class="pkg-top"><div class="pkg-ico"><img src="assets/logo.jpg" alt=""></div><div><div class="n">ArticDrinks-Instalador-1.1.0.exe</div><div class="s">Instalador para Windows</div></div></div>
-        <div class="ready"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg>Listo para instalar</div>
+        <div class="ready"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg>Versión vigente</div>
         <dl class="specs">
           <dt>Versión</dt><dd>1.1.0</dd>
           <dt>Tamaño</dt><dd>130 MB</dd>
           <dt>Sistema</dt><dd>Windows 10 y 11 (64 bits)</dd>
-          <dt>Internet</dt><dd>No lo necesita</dd>
+          <dt>Internet</dt><dd>No requerido</dd>
         </dl>
         <div class="dl" id="dl"></div>
       </aside>
@@ -227,34 +227,34 @@ const DESCARGA = DESCARGA_ACTIVA ? LINK_DESCARGA : '';
 
 const dl = document.getElementById('dl');
 dl.innerHTML = DESCARGA
-  ? `<a class="btn btn-p" href="${DESCARGA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar instalador</a><small>Descarga habilitada.</small>`
-  : `<button class="btn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Descarga bloqueada</button><small>Se habilita cuando se confirma la compra.</small>`;
+  ? `<a class="btn btn-p" href="${DESCARGA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar instalador</a>`
+  : `<button class="btn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Descarga no disponible</button><small>Disponible una vez confirmado el pago.</small>`;
 
 /* ===== Guía de uso: las tarjetas están aquí; los pasos corren dentro de la demo (app/tutorial.js) ===== */
 const GUIAS = [
-  { id: 'venta', tag: 'Ventas', t: 'Vender en segundos', d: 'Registro de una venta completa, de principio a fin.',
-    ve: ['Productos y adiciones al pedido', 'Pago en efectivo con cálculo del cambio', 'Inventario descontado al cobrar'] },
-  { id: 'ganancia', tag: 'Reportes', t: 'Ganancia real y archivo para el contador', d: 'Cuánto se vendió, cuánto costó y cuánto quedó, sin hacer cuentas.',
-    ve: ['Ventas, costos, gastos y ganancia', 'Días y productos que más venden', 'Muestra del archivo de Excel'] },
-  { id: 'fiado', tag: 'Fiados', t: 'Fiados bajo control', d: 'Cada cliente con su saldo, su historial y sus pagos.',
-    ve: ['Venta a crédito', 'Saldo e historial del cliente', 'Registro de un abono'] },
-  { id: 'inventario', tag: 'Inventario', t: 'Inventario que se descuenta solo', d: 'Existencias al día y aviso de lo que hay que comprar.',
-    ve: ['Descuento automático con cada venta', 'Lista de compras', 'Registro de mercancía recibida'] },
-  { id: 'gastos', tag: 'Gastos', t: 'Gastos y deudas del negocio', d: 'Lo que se paga y lo que se debe, en un solo lugar.',
-    ve: ['Registro de un gasto', 'Deudas con proveedores y arriendo', 'Pagos que reducen el saldo'] },
-  { id: 'historial', tag: 'Historial', t: 'Consultar y corregir ventas', d: 'Toda venta queda guardada y se puede revisar o anular.',
-    ve: ['Búsqueda por fecha, producto o cliente', 'Anulación de una venta mal cobrada', 'Registro de una venta olvidada'] },
-  { id: 'cuaderno', tag: 'Datos', t: 'Del cuaderno al sistema', d: 'Paso de lo anotado a mano y protección de la información.',
-    ve: ['Plantilla de Excel para cargar registros', 'Muestra de la plantilla', 'Copias de seguridad automáticas'] },
-  { id: 'nuevo', tag: 'Configuración', t: 'Crear un producto nuevo', d: 'Alta de un sabor nuevo, desde la mezcla hasta la venta.',
-    ve: ['Mezcla comprada por bolsa', 'Receta con vaso y tapa', 'Costo y ganancia por unidad'] },
+  { id: 'venta', tag: 'Ventas', t: 'Registro de ventas', d: 'Venta con adición, pago en efectivo y cálculo del cambio.',
+    ve: ['Selección de productos y adiciones', 'Forma de pago y cambio', 'Descuento automático del inventario'] },
+  { id: 'ganancia', tag: 'Reportes', t: 'Reportes y contabilidad', d: 'Ventas, costos, gastos y ganancia por periodo, con exportación a Excel.',
+    ve: ['Indicadores del periodo', 'Ventas por día y por producto', 'Archivo de Excel para el contador'] },
+  { id: 'fiado', tag: 'Fiados', t: 'Ventas a crédito', d: 'Registro de fiados, saldo por cliente y pagos.',
+    ve: ['Venta a crédito', 'Saldo e historial del cliente', 'Registro de abonos'] },
+  { id: 'inventario', tag: 'Inventario', t: 'Inventario y compras', d: 'Control de existencias, lista de compras y entrada de mercancía.',
+    ve: ['Descuento de insumos por venta', 'Lista de compras', 'Entrada de mercancía'] },
+  { id: 'gastos', tag: 'Gastos', t: 'Gastos y deudas', d: 'Registro de gastos y control de cuentas por pagar.',
+    ve: ['Registro de gastos', 'Deudas con proveedores', 'Abonos a deudas'] },
+  { id: 'historial', tag: 'Ventas', t: 'Historial y anulaciones', d: 'Consulta de ventas, anulación y registro de ventas de días anteriores.',
+    ve: ['Consulta por fecha, producto o cliente', 'Anulación de ventas', 'Ventas de días anteriores'] },
+  { id: 'cuaderno', tag: 'Datos', t: 'Importación y copias de seguridad', d: 'Carga de registros anteriores desde Excel y respaldo de la información.',
+    ve: ['Plantilla de importación', 'Contenido de la plantilla', 'Copias de seguridad'] },
+  { id: 'nuevo', tag: 'Productos', t: 'Creación de productos', d: 'Registro de un insumo y de un producto con receta, costo y precio.',
+    ve: ['Insumo comprado por bolsa', 'Receta del producto', 'Costo y ganancia por unidad'] },
 ];
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
 document.getElementById('lessons').innerHTML = GUIAS.map(g => `<li class="lesson" id="l-${g.id}">
   <div class="lh"><span class="tag">${g.tag}</span><span class="dur" data-pasos="${g.id}"></span></div>
   <h3>${g.t}</h3><p>${g.d}</p>
   <ul>${g.ve.map(x => `<li>${x}</li>`).join('')}</ul>
-  <button class="btn btn-g" type="button" data-lesson="${g.id}">${PLAY}Ver en la demo</button></li>`).join('');
+  <button class="btn btn-g" type="button" data-lesson="${g.id}">${PLAY}Reproducir</button></li>`).join('');
 
 const frame = document.getElementById('app');
 const orden = m => { try { frame.contentWindow.postMessage(Object.assign({ tutOrden: 1 }, m), '*'); } catch (_) {} };
@@ -279,7 +279,7 @@ window.addEventListener('message', e => {
   }
   if (m.tipo === 'fin') {
     document.getElementById('pLesson').textContent = 'Fin de la guía';
-    document.getElementById('pText').textContent = 'La demo queda libre para practicar. Los cambios no se guardan.';
+    document.getElementById('pText').textContent = 'La demostración queda habilitada. Los cambios no se conservan.';
     document.getElementById('pBar').style.width = '100%';
     pPause.hidden = true;
   }
@@ -288,7 +288,7 @@ frame.addEventListener('load', () => orden({ tutOrden: 'meta' }));
 
 function reproducir(ids) {
   pausado = false; pPause.textContent = 'Pausar'; pPause.hidden = false;
-  document.getElementById('pLesson').textContent = 'Preparando…';
+  document.getElementById('pLesson').textContent = 'Cargando…';
   document.getElementById('pText').textContent = '';
   document.getElementById('pBar').style.width = '0';
   player.hidden = false;
@@ -300,7 +300,7 @@ function salir() {
   player.hidden = true; pPause.hidden = false;
   document.querySelectorAll('.lesson').forEach(x => x.classList.remove('on'));
 }
-pPause.addEventListener('click', () => { pausado = !pausado; pPause.textContent = pausado ? 'Seguir' : 'Pausar'; orden({ tutOrden: 'pause', v: pausado }); });
+pPause.addEventListener('click', () => { pausado = !pausado; pPause.textContent = pausado ? 'Continuar' : 'Pausar'; orden({ tutOrden: 'pause', v: pausado }); });
 document.getElementById('pStop').addEventListener('click', salir);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-lesson]'); if (!b) return;

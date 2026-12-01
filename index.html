@@ -199,7 +199,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap install">
       <div>
         <p class="eyebrow">Precio</p>
-        <div class="price"><span class="cur">$</span>290.000</div>
+        <div class="price"><span class="cur">$</span>350.000</div>
       </div>
       <aside class="pkg" aria-label="Instalador">
         <div class="pkg-top"><div class="pkg-ico"><img src="assets/logo.jpg" alt=""></div><div><div class="n">ArticDrinks-Instalador-1.1.0.exe</div><div class="s">Instalador para Windows</div></div></div>
@@ -230,241 +230,81 @@ dl.innerHTML = DESCARGA
   ? `<a class="btn btn-p" href="${DESCARGA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar instalador</a><small>Descarga habilitada.</small>`
   : `<button class="btn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Descarga bloqueada</button><small>Se habilita cuando se confirma la compra.</small>`;
 
-/* ===== Tutorial interactivo: cada lección maneja la demo real, paso a paso ===== */
-const frame = document.getElementById('app');
-const W = () => frame.contentWindow, D = () => frame.contentDocument;
-const norm = s => (s || '').replace(/\s+/g, ' ').trim();
-const q = s => D().querySelector(s);
-// primer elemento visible de `sel` cuyo texto contiene `t`
-const byText = (sel, t) => [...D().querySelectorAll(sel)].find(e => e.offsetParent && norm(e.innerText).toLowerCase().includes(t.toLowerCase()));
-// la fila de la tabla que contiene un texto
-const box = t => byText('#view tr', t);
-
-const enModal = t => byText('#modal button', t);
-const filaReceta = t => { const r = byText('#modal .agr', t); return r && r.querySelector('input'); };
-const selReceta = () => [...D().querySelectorAll('#modal select')].find(s => s.options[0] && s.options[0].text.startsWith('+ Agregar'));
-
-const btnExacto = t => [...D().querySelectorAll('#view button')].find(b => norm(b.innerText) === t);
-const LECCIONES = [
-  { id: 'ganancia', tag: 'Contabilidad', t: 'Saber cuánto gana el negocio', d: 'Con cuentas a mano no se sabe con certeza cuánto queda después de costos y gastos.',
-    ve: ['Ganancia real calculada automáticamente', 'Días y productos que más venden', 'Informe para el contador en Excel'],
-    pasos: [
-      { go: 'reportes', txt: 'Pantalla Reportes: el resultado del negocio, sin hacer cuentas.' },
-      { txt: 'Seleccione el periodo. En este ejemplo, últimos 30 días.', el: () => q('#view select'), pick: 'Últimos 30 días' },
-      { txt: 'Ventas, costo de lo vendido y gastos, calculados con cada operación.', el: () => q('#view .stats') },
-      { txt: 'Ganancia real: lo que queda después de todos los costos.', el: () => byText('#view .stat', 'Ganancia real') },
-      { txt: 'Ventas por día: identifique los días de mayor movimiento.', el: () => byText('#view .card', 'Ventas por día') },
-      { txt: 'Productos más vendidos y los que dejan más ganancia.', el: () => byText('#view .card', 'Productos más vendidos') },
-      { txt: 'Estado de resultados y flujo de caja, listos para el contador.', el: () => byText('#view .card', 'Estado de resultados') },
-      { txt: 'Toda la información se exporta a Excel.', el: () => byText('#view button', 'Exportar a Excel'), click: 1 },
-      { txt: 'Incluye estado de resultados, balance y libro de caja para el contador.', el: () => byText('#modal label', 'Resumen para el contador'), fn: () => W().closeModal() },
-    ] },
-  { id: 'venta', tag: 'Ventas', t: 'Registrar cada venta en segundos', d: 'Reemplaza el cuaderno: cada venta queda registrada, con su forma de pago.',
-    ve: ['Agregar productos al pedido', 'Incluir una adición', 'Cobrar y calcular el cambio'],
-    pasos: [
-      { go: 'vender', txt: 'Pantalla Vender: productos a la izquierda, pedido a la derecha.' },
-      { txt: 'Seleccione el producto para agregarlo al pedido.', el: () => byText('#grid .pc', 'Granizado de fresa'), click: 1 },
-      { txt: 'Para incluir una adición, seleccione “+ Adición”.', el: () => q('#order .adbtn'), click: 1 },
-      { txt: 'Seleccione la adición. Se cobra aparte y descuenta su inventario.', el: () => byText('#modal .pc', 'gomitas'), click: 1 },
-      { txt: 'Forma de pago: efectivo, transferencia, Nequi o fiado.', el: () => byText('#order .paygrid button', 'Efectivo'), click: 1 },
-      { txt: 'Valor recibido.', el: () => byText('#order .quick button', '20'), click: 1 },
-      { txt: 'El sistema calcula el cambio.', el: () => q('#chg .change') },
-      { txt: 'Seleccione Cobrar (F8). La venta se registra y el inventario se actualiza.', el: () => q('#payBtn'), click: 1 },
-    ] },
-  { id: 'fiado', tag: 'Fiados', t: 'Controlar los fiados', d: 'Ninguna deuda se pierde: cada cliente tiene su saldo y su historial.',
-    ve: ['Vender a crédito', 'Asignar el cliente', 'Consultar saldos y registrar abonos'],
-    pasos: [
-      { go: 'vender', txt: 'Venta a crédito: el cliente paga después.' },
-      { txt: 'Agregue el producto al pedido.', el: () => byText('#grid .pc', 'mango biche'), click: 1 },
-      { txt: 'Forma de pago: Fiado.', el: () => byText('#order .paygrid button', 'Fiado'), click: 1 },
-      { txt: 'Seleccione el cliente. Los clientes nuevos se crean con el botón +.', el: () => q('#order select'), pick: 'Juanda' },
-      { txt: 'Seleccione “Anotar fiado”. Se registra con fecha y hora.', el: () => q('#payBtn'), click: 1 },
-      { go: 'clientes', txt: 'En Fiados se consulta el saldo de cada cliente.', el: () => byText('#view button', 'Juanda'), click: 1 },
-      { txt: 'Historial completo: qué se llevó, cuándo y cuánto ha abonado.', el: () => byText('#view .card', 'Historial') },
-      { txt: 'Los pagos, totales o parciales, se registran con “Registrar abono”.', el: () => byText('#view button', 'Registrar abono') },
-    ] },
-  { id: 'inventario', tag: 'Inventario', t: 'Saber qué comprar y evitar faltantes', d: 'El inventario se descuenta solo y el sistema avisa antes de que algo se acabe.',
-    ve: ['Existencias actualizadas con cada venta', 'Aviso y lista de compras', 'Registro de mercancía recibida'],
-    pasos: [
-      { go: 'inventario', txt: 'Pantalla Inventario: existencias de cada insumo.' },
-      { txt: 'Cada venta descuenta su vaso, su tapa y su porción de mezcla.', el: () => box('Vasos 16 oz') },
-      { txt: 'El sistema avisa lo que hay que comprar.', el: () => q('#view .note') },
-      { txt: 'Seleccione “Ver lista de compras”.', el: () => byText('#view .note button, #view .note a', 'Ver lista de compras'), click: 1 },
-      { txt: 'Lista de compras con lo pendiente.', el: () => byText('#view .card', 'Anotado en la lista') },
-      { txt: 'Total estimado de la compra y forma de pago.', el: () => byText('#view .card', 'Total de la lista') },
-      { go: 'inventario', txt: 'Cuando llega la mercancía, se registra la entrada.', el: () => byText('#view button', '+ Entrada'), click: 1 },
-      { txt: 'Cantidad de paquetes recibidos.', el: () => q('#eq'), type: '2' },
-      { txt: 'Valor total pagado. Con este dato se actualiza el costo.', el: () => q('#et'), type: '25000' },
-      { txt: 'Guarde la entrada.', el: () => q('#mOk'), click: 1 },
-      { txt: 'Las existencias aumentan en 100 vasos.', el: () => box('Vasos 16 oz') },
-    ] },
-  { id: 'gasto', tag: 'Gastos', t: 'Registrar los gastos', d: 'Hielo, arriendo, servicios: todo se descuenta para calcular la ganancia real.',
-    ve: ['Registrar concepto y valor', 'Indicar el medio de pago', 'Reflejarlo en los reportes'],
-    pasos: [
-      { go: 'gastos', txt: 'Pantalla Gastos: compras menores, arriendo, servicios.' },
-      { txt: 'Seleccione “Gasto”.', el: () => btnExacto('Gasto'), click: 1 },
-      { txt: 'Concepto.', el: () => q('#gc'), type: 'Hielo' },
-      { txt: 'Valor.', el: () => q('#gv'), type: '15000' },
-      { txt: 'Medio de pago, para el cuadre de caja.', el: () => q('#gm') },
-      { txt: 'Guarde. El gasto se descuenta en los reportes.', el: () => q('#mOk'), click: 1 },
-      { txt: 'El gasto queda registrado con la fecha del día.', el: () => box('Hielo') },
-    ] },
-  { id: 'nuevo', tag: 'Configuración', t: 'Crear un sabor nuevo', d: 'Configuración en minutos: la mezcla, la receta y el precio.',
-    ve: ['Registrar la mezcla comprada por bolsa', 'Crear el granizado con su receta', 'Vender y verificar el descuento del inventario'],
-    pasos: [
-      { go: 'inventario', txt: 'Ejemplo: granizado de lulo. Primero se registra la mezcla en Inventario.' },
-      { txt: 'Seleccione “Agregar”.', el: () => btnExacto('Agregar'), click: 1 },
-      { txt: 'Nombre de la mezcla.', el: () => q('#agn'), type: 'Mezcla de lulo' },
-      { txt: 'Unidad de medida: bolsas.', el: () => enModal('Bolsas'), click: 1 },
-      { txt: 'Costo de cada bolsa.', el: () => q('#agc'), type: '45000' },
-      { txt: 'Cantidad de bolsas disponibles.', el: () => q('#agq'), type: '3' },
-      { txt: 'Verifique el resumen y guarde.', el: () => q('#mOk'), click: 1 },
-      { txt: 'La mezcla queda registrada en el inventario con 3 bolsas.', el: () => box('Mezcla de lulo') },
-      { go: 'productos', txt: 'Luego se crea el producto de venta en Productos.' },
-      { txt: 'Seleccione “Agregar”.', el: () => btnExacto('Agregar'), click: 1 },
-      { txt: 'Tipo de producto: preparado.', el: () => byText('#modal .opt', 'preparo o sirvo'), click: 1 },
-      { txt: 'Nombre del producto.', el: () => q('#agn'), type: 'Granizado de lulo' },
-      { txt: 'Precio de venta.', el: () => q('#agp'), type: '8000' },
-      { txt: 'Receta: agregue la mezcla de lulo.', el: selReceta, pick: 'Mezcla de lulo' },
-      { txt: 'Rendimiento: granizados por bolsa.', el: () => filaReceta('lulo'), type: '20' },
-      { txt: 'Agregue el vaso.', el: selReceta, pick: 'Vasos 16 oz' },
-      { txt: 'Agregue la tapa.', el: selReceta, pick: 'Tapas domo' },
-      { txt: 'El sistema calcula el costo por unidad y la ganancia.', el: () => q('#agpv') },
-      { txt: 'Guarde el producto.', el: () => q('#mOk'), click: 1 },
-      { go: 'vender', txt: 'El producto queda disponible en Vender.', el: () => byText('#grid .pc', 'Granizado de lulo') },
-      { txt: 'Agregue el producto al pedido.', el: () => byText('#grid .pc', 'Granizado de lulo'), click: 1 },
-      { txt: 'Pago exacto en efectivo.', el: () => byText('#order .quick button', 'Exacto'), click: 1 },
-      { txt: 'Registre la venta.', el: () => q('#payBtn'), click: 1 },
-      { go: 'inventario', txt: 'Resultado: se descontó 1/20 de bolsa de mezcla, un vaso y una tapa.', el: () => box('Mezcla de lulo') },
-    ] },
+/* ===== Guía de uso: las tarjetas están aquí; los pasos corren dentro de la demo (app/tutorial.js) ===== */
+const GUIAS = [
+  { id: 'venta', tag: 'Ventas', t: 'Vender en segundos', d: 'Registro de una venta completa, de principio a fin.',
+    ve: ['Productos y adiciones al pedido', 'Pago en efectivo con cálculo del cambio', 'Inventario descontado al cobrar'] },
+  { id: 'ganancia', tag: 'Reportes', t: 'Ganancia real y archivo para el contador', d: 'Cuánto se vendió, cuánto costó y cuánto quedó, sin hacer cuentas.',
+    ve: ['Ventas, costos, gastos y ganancia', 'Días y productos que más venden', 'Muestra del archivo de Excel'] },
+  { id: 'fiado', tag: 'Fiados', t: 'Fiados bajo control', d: 'Cada cliente con su saldo, su historial y sus pagos.',
+    ve: ['Venta a crédito', 'Saldo e historial del cliente', 'Registro de un abono'] },
+  { id: 'inventario', tag: 'Inventario', t: 'Inventario que se descuenta solo', d: 'Existencias al día y aviso de lo que hay que comprar.',
+    ve: ['Descuento automático con cada venta', 'Lista de compras', 'Registro de mercancía recibida'] },
+  { id: 'gastos', tag: 'Gastos', t: 'Gastos y deudas del negocio', d: 'Lo que se paga y lo que se debe, en un solo lugar.',
+    ve: ['Registro de un gasto', 'Deudas con proveedores y arriendo', 'Pagos que reducen el saldo'] },
+  { id: 'historial', tag: 'Historial', t: 'Consultar y corregir ventas', d: 'Toda venta queda guardada y se puede revisar o anular.',
+    ve: ['Búsqueda por fecha, producto o cliente', 'Anulación de una venta mal cobrada', 'Registro de una venta olvidada'] },
+  { id: 'cuaderno', tag: 'Datos', t: 'Del cuaderno al sistema', d: 'Paso de lo anotado a mano y protección de la información.',
+    ve: ['Plantilla de Excel para cargar registros', 'Muestra de la plantilla', 'Copias de seguridad automáticas'] },
+  { id: 'nuevo', tag: 'Configuración', t: 'Crear un producto nuevo', d: 'Alta de un sabor nuevo, desde la mezcla hasta la venta.',
+    ve: ['Mezcla comprada por bolsa', 'Receta con vaso y tapa', 'Costo y ganancia por unidad'] },
 ];
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+document.getElementById('lessons').innerHTML = GUIAS.map(g => `<li class="lesson" id="l-${g.id}">
+  <div class="lh"><span class="tag">${g.tag}</span><span class="dur" data-pasos="${g.id}"></span></div>
+  <h3>${g.t}</h3><p>${g.d}</p>
+  <ul>${g.ve.map(x => `<li>${x}</li>`).join('')}</ul>
+  <button class="btn btn-g" type="button" data-lesson="${g.id}">${PLAY}Ver en la demo</button></li>`).join('');
 
-// Tarjetas de las lecciones
-document.getElementById('lessons').innerHTML = LECCIONES.map(l => `<li class="lesson" id="l-${l.id}">
-  <div class="lh"><span class="tag">${l.tag}</span><span class="dur">${l.pasos.length} pasos</span></div>
-  <h3>${l.t}</h3><p>${l.d}</p>
-  <ul>${l.ve.map(x => `<li>${x}</li>`).join('')}</ul>
-  <button class="btn btn-g" type="button" data-lesson="${l.id}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Ver en la demo</button></li>`).join('');
-
-// Resaltado dentro de la demo: un anillo que sigue al elemento y un escudo para que no se toque mientras corre
-function capa() {
-  const d = D();
-  if (!d.getElementById('tutCss')) {
-    const st = d.createElement('style'); st.id = 'tutCss';
-    st.textContent = `#tutShield{position:fixed;inset:0;z-index:9998;cursor:default}
-#tutRing{position:fixed;z-index:9999;pointer-events:none;border:3px solid #0284c7;border-radius:12px;box-shadow:0 0 0 6px rgba(2,132,199,.22),0 0 0 9999px rgba(11,31,51,.18);transition:all .35s cubic-bezier(.3,.7,.3,1);opacity:0}
-#tutRing.tap{animation:tutTap .35s}
-@keyframes tutTap{50%{transform:scale(.94);box-shadow:0 0 0 12px rgba(2,132,199,.35),0 0 0 9999px rgba(11,31,51,.18)}}
-@media (prefers-reduced-motion: reduce){#tutRing{transition:none}#tutRing.tap{animation:none}}`;
-    d.head.appendChild(st);
-  }
-  for (const id of ['tutShield', 'tutRing']) if (!d.getElementById(id)) { const e = d.createElement('div'); e.id = id; d.body.appendChild(e); }
-}
-function quitarCapa() { try { for (const id of ['tutShield', 'tutRing']) { const e = D().getElementById(id); if (e) e.remove(); } } catch (e) {} }
-let objetivo = null;
-function seguir() {
-  try {
-    const r = D().getElementById('tutRing');
-    if (r) {
-      if (objetivo && objetivo.isConnected) {
-        const b = objetivo.getBoundingClientRect();
-        Object.assign(r.style, { left: b.left - 6 + 'px', top: b.top - 6 + 'px', width: b.width + 12 + 'px', height: b.height + 12 + 'px', opacity: 1 });
-      } else r.style.opacity = 0;
-    }
-  } catch (e) {}
-  if (corriendo) requestAnimationFrame(seguir);
-}
-// Muestra el elemento: dentro de su zona con scroll y, en pantallas chicas, en la ventana de la demo
-function mostrar(el) {
-  let p = el.parentElement;
-  while (p && p !== D().body) {
-    const cs = W().getComputedStyle(p);
-    if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight) {
-      const b = el.getBoundingClientRect(), pb = p.getBoundingClientRect();
-      if (b.top < pb.top + 20 || b.bottom > pb.bottom - 20) p.scrollTop += b.top - pb.top - p.clientHeight / 3;
-      break;
-    }
-    p = p.parentElement;
-  }
-  const ws = document.getElementById('winScroll'), b = el.getBoundingClientRect();
-  if (b.left < ws.scrollLeft || b.right > ws.scrollLeft + ws.clientWidth) ws.scrollLeft = Math.max(0, b.left + b.width / 2 - ws.clientWidth / 2);
-}
-
-// Reproductor
-let corriendo = false, pausado = false, turno = 0;
+const frame = document.getElementById('app');
+const orden = m => { try { frame.contentWindow.postMessage(Object.assign({ tutOrden: 1 }, m), '*'); } catch (_) {} };
 const player = document.getElementById('player'), pPause = document.getElementById('pPause');
+let pausado = false;
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-async function espera(ms, t) {
-  const fin = Date.now() + ms * (window.__vel || 1);
-  while (Date.now() < fin || pausado) { if (t !== turno) throw 0; await new Promise(r => setTimeout(r, 80)); }
-  if (t !== turno) throw 0;
-}
-async function buscar(fn, t) {
-  for (let i = 0; i < 40; i++) { let e = null; try { e = fn(); } catch (_) {} if (e) return e; await espera(100, t); }
-  return null;
-}
-function texto(l, i, n, txt) {
-  document.getElementById('pLesson').textContent = `${l.tag} · paso ${i + 1} de ${n}`;
-  document.getElementById('pText').textContent = txt;
-  document.getElementById('pBar').style.width = ((i + 1) / n * 100) + '%';
-}
-async function escribir(el, s, t) {
-  el.focus(); el.value = '';
-  for (const ch of s) { el.value += ch; el.dispatchEvent(new Event('input', { bubbles: true })); await espera(reduce() ? 0 : 90, t); }
-}
-async function leccion(l, t) {
-  document.querySelectorAll('.lesson').forEach(x => x.classList.toggle('on', x.id === 'l-' + l.id));
-  const w = W();
-  try { w.closeModal(); } catch (e) {}
-  for (let i = 0; i < l.pasos.length; i++) {
-    const p = l.pasos[i];
-    texto(l, i, l.pasos.length, p.txt);
-    if (p.go) {
-      objetivo = null; w.go(p.go); await espera(500, t);
-      // empezar con el pedido vacío
-      if (p.go === 'vender') { const v = byText('#order .link', 'Vaciar'); if (v) { v.click(); await espera(200, t); } }
-    }
-    if (!p.el) { await espera(2600, t); continue; }
-    const el = await buscar(p.el, t);
-    if (!el) { console.warn('Tutorial: no se encontró el paso', l.id, i + 1); await espera(1500, t); continue; }   // si algo no aparece, la lección sigue
-    mostrar(el); objetivo = el;
-    await espera(2200, t);
-    if (p.type) await escribir(el, p.type, t);
-    if (p.pick) { const o = [...el.options].find(o => o.text.startsWith(p.pick)); if (o) { el.value = o.value; el.dispatchEvent(new Event('change', { bubbles: true })); } }
-    if (p.click) {
-      const r = D().getElementById('tutRing'); if (r) { r.classList.remove('tap'); void r.offsetWidth; r.classList.add('tap'); }
-      await espera(300, t); el.click();
-    }
-    if (p.fn) { await espera(1800, t); p.fn(); }
-    await espera(p.type || p.pick ? 700 : 900, t);
+
+// Avance que manda la demo
+window.addEventListener('message', e => {
+  const m = e.data; if (!m || !m.tut || e.source !== frame.contentWindow) return;
+  if (m.tipo === 'meta') Object.entries(m.pasos).forEach(([id, n]) => { const s = document.querySelector(`[data-pasos="${id}"]`); if (s) s.textContent = n + ' pasos'; });
+  if (m.tipo === 'paso') {
+    const g = GUIAS.find(x => x.id === m.id) || {};
+    document.querySelectorAll('.lesson').forEach(x => x.classList.toggle('on', x.id === 'l-' + m.id));
+    document.getElementById('pLesson').textContent = `${g.tag || ''} · paso ${m.i + 1} de ${m.n}`;
+    document.getElementById('pText').textContent = m.txt;
+    document.getElementById('pBar').style.width = ((m.i + 1) / m.n * 100) + '%';
   }
-}
-async function reproducir(ids) {
-  const t = ++turno;
-  corriendo = true; pausado = false; pPause.textContent = 'Pausar';
-  player.hidden = false; capa(); requestAnimationFrame(seguir);
-  document.getElementById('demo').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
-  await espera(reduce() ? 0 : 600, t).catch(() => {});
-  try {
-    for (const id of ids) await leccion(LECCIONES.find(l => l.id === id), t);
-    objetivo = null; quitarCapa();
-    document.getElementById('pLesson').textContent = 'Listo';
-    document.getElementById('pText').textContent = 'Fin de la guía. La demo queda disponible para practicar; los cambios no se guardan.';
+  if (m.tipo === 'x') {   // la demo pide mostrar un elemento que quedó fuera de la ventana (pantallas chicas)
+    const ws = document.getElementById('winScroll');
+    if (m.left < ws.scrollLeft || m.right > ws.scrollLeft + ws.clientWidth) ws.scrollLeft = Math.max(0, (m.left + m.right) / 2 - ws.clientWidth / 2);
+  }
+  if (m.tipo === 'fin') {
+    document.getElementById('pLesson').textContent = 'Fin de la guía';
+    document.getElementById('pText').textContent = 'La demo queda libre para practicar. Los cambios no se guardan.';
+    document.getElementById('pBar').style.width = '100%';
     pPause.hidden = true;
-    corriendo = false;
-  } catch (e) { /* lección cancelada */ }
+  }
+});
+frame.addEventListener('load', () => orden({ tutOrden: 'meta' }));
+
+function reproducir(ids) {
+  pausado = false; pPause.textContent = 'Pausar'; pPause.hidden = false;
+  document.getElementById('pLesson').textContent = 'Preparando…';
+  document.getElementById('pText').textContent = '';
+  document.getElementById('pBar').style.width = '0';
+  player.hidden = false;
+  document.getElementById('demo').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
+  orden({ tutOrden: 'play', ids });
 }
 function salir() {
-  turno++; corriendo = false; pausado = false; objetivo = null; quitarCapa();
+  orden({ tutOrden: 'stop' });
   player.hidden = true; pPause.hidden = false;
   document.querySelectorAll('.lesson').forEach(x => x.classList.remove('on'));
 }
-pPause.addEventListener('click', () => { pausado = !pausado; pPause.textContent = pausado ? 'Seguir' : 'Pausar'; });
+pPause.addEventListener('click', () => { pausado = !pausado; pPause.textContent = pausado ? 'Seguir' : 'Pausar'; orden({ tutOrden: 'pause', v: pausado }); });
 document.getElementById('pStop').addEventListener('click', salir);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-lesson]'); if (!b) return;
   const id = b.dataset.lesson;
-  pPause.hidden = false;
-  reproducir(id === 'todo' ? LECCIONES.map(l => l.id) : [id]);
+  reproducir(id === 'todo' ? GUIAS.map(g => g.id) : [id]);
 });
 </script>

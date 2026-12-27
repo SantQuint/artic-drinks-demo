@@ -120,7 +120,7 @@ h2.big em{font-style:normal;color:var(--accent)}
 
 
 /* Instalación */
-.install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:center}
+.install{display:grid;grid-template-columns:minmax(0,460px);justify-content:center}
 .how{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:16px;counter-reset:h}
 .how li{display:grid;grid-template-columns:30px 1fr;gap:14px;counter-increment:h}
 .how li::before{content:counter(h);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--ink2)}
@@ -195,10 +195,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <section class="block" id="instalar">
     <div class="wrap install">
-      <div>
-        <p class="eyebrow">Instalación</p>
-        <h2 class="big">Instalador para <em>Windows</em></h2>
-      </div>
       <aside class="pkg" aria-label="Instalador">
         <div class="pkg-top"><div class="pkg-ico"><img src="assets/logo.jpg" alt=""></div><div><div class="n">ArticDrinks-Instalador-1.2.0.exe</div><div class="s">Instalador para Windows</div></div></div>
         <div class="ready"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.8"/></svg>Versión vigente</div>
@@ -206,7 +202,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <dt>Versión</dt><dd>1.2.0</dd>
           <dt>Tamaño</dt><dd>130 MB</dd>
           <dt>Sistema</dt><dd>Windows 10 y 11 (64 bits)</dd>
-          <dt>Internet</dt><dd>No requerido</dd>
         </dl>
         <div class="dl" id="dl"></div>
       </aside>
@@ -225,7 +220,7 @@ const DESCARGA = DESCARGA_ACTIVA ? LINK_DESCARGA : '';
 
 const dl = document.getElementById('dl');
 dl.innerHTML = DESCARGA
-  ? `<a class="btn btn-p" href="${DESCARGA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar instalador</a><small>La activación requiere un código.</small>`
+  ? `<a class="btn btn-p" href="${DESCARGA}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Descargar instalador</a>`
   : `<button class="btn" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Descarga no disponible</button><small>Se habilita al momento de la entrega.</small>`;
 
 /* ===== Guía de uso: las tarjetas están aquí; los pasos corren dentro de la demo (app/tutorial.js) ===== */
